@@ -1,0 +1,13 @@
+### Create new patient entity
+POST http://localhost:4000/patients/add-patient
+Content-Type:application/json
+
+{
+  "name":"Santhosh kafka",
+  "email":"kafka@gmail.com",
+  "address": "123 street",
+  "dateOfBirth": "2006-05-06",
+  "registeredDate": "2025-06-16"
+}
+
+###

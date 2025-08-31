@@ -1,0 +1,43 @@
+server:
+  port: 4004
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+            ### http://localhost:4004/auth/login
+            - id: auth-service-route
+              uri: http://auth-service:4005
+              predicates:
+                - Path=/auth/**
+              filters:
+                - StripPrefix=1
+
+             ### Rest client -> http://localhost:4004/api/patients
+             ### Api Gateway -> http://patient-service:4000/patients
+             ### Patient Service (SPRING BOOT APP) -> /patients -> Patients Array
+            - id: patient-service-route
+              uri: http://patient-service:4000
+              predicates:
+                - Path=/api/patients/**
+              filters:
+                - StripPrefix=1
+                - JwtValidationFilterFactory
+
+
+            - id: api-docs-patient-route
+              uri: http://patient-service:4000
+              predicates:
+                - Path=/api-docs/patients
+              filters:
+                - RewritePath=/api-docs/patients,/v3/api-docs
+
+
+            - id: api-docs-auth-route
+              uri: http://auth-service:4005
+              predicates:
+                - Path=/api-docs/auth
+              filters:
+                - RewritePath=/api-docs/auth,/v3/api-docs

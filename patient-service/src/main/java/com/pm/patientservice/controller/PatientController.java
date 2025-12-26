@@ -14,7 +14,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
-@CrossOrigin(origins = "http://localhost:4200")
+
 @RestController
 @RequestMapping("/patients")
 @Tag(name = "Patient",description = "API for managing patients")
@@ -26,8 +26,7 @@ public class PatientController {
         this.patientService = patientService;
     }
 
-    @CrossOrigin(origins = "http://localhost:4200")
-    @PostMapping("add-patient")
+    @PostMapping("/add-patient")
     @Operation(summary = "Create a new Patient")
     public ResponseEntity<PatientResponseDto> createPatient
             (@Validated({Default.class, CreatePatientValidationGroup.class})
@@ -35,7 +34,7 @@ public class PatientController {
         return ResponseEntity.status(HttpStatus.OK).body(patientService.createPatient(patientRequestDto));
     }
 
-    @GetMapping("")
+    @GetMapping("/all")
     @Operation(summary = "Get Patients")
     public ResponseEntity<List<PatientResponseDto>> getPatients(){
         return ResponseEntity.status(HttpStatus.OK).body(patientService.getPatients());
